@@ -6,6 +6,7 @@
 #include <EGL/egl.h>
 #include <EGL/eglext.h>
 #include <GLES2/gl2.h>
+#include <android/native_window.h>
 #include <media/NdkMediaCodec.h>
 #include <media/NdkMediaMuxer.h>
 #include <dlfcn.h>
@@ -166,7 +167,7 @@ static bool begin() {
     eglMakeCurrent(g_dpy, draw, read, oldCtx);
 
     auto path = Mod::get()->getSaveDir() / fmt::format("level-{}.mp4", std::time(nullptr));
-    g_fd = open(geode::utils::string::pathToString(path).c_str(), O_CREAT | O_RDWR | O_TRUNC, 0644);
+    g_fd = open(path.c_str(), O_CREAT | O_RDWR | O_TRUNC, 0644);
     if (g_fd < 0) return false;
     g_mux = AMediaMuxer_new(g_fd, AMEDIAMUXER_OUTPUT_FORMAT_MPEG_4);
     AMediaCodec_start(g_video); AMediaCodec_start(g_audio);
