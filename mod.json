@@ -1,0 +1,11 @@
+{
+ "geode": "6.0.0",
+ "gd": { "android": "2.2091" },
+ "version": "v1.0.1",
+ "id": "me.levelrecorder",
+ "name": "Phone records 720p",
+ "developer": "Me",
+ "description": "Record levels to 720p MP4 with game audio only (no mic).",
+ "dependencies": { "geode.node-ids": ">=1.0.0" },
+ "resources": { "sprites": ["resources/record.png"] }
+}
